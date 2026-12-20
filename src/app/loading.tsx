@@ -1,10 +1,42 @@
+
+"use client";
+
 const Loading = () => {
   return (
-    <div className="w-full h-screen bg-[#1B5DD5] flex justify-center items-center">
-      <div className="relative w-[120px] h-[120px]">
-        {/* Circular spinner */}
-        <div className="absolute inset-0 rounded-full border-4 border-t-[#fff] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+    <div className="fixed inset-0 z-[9999] bg-white
+      flex flex-col items-center justify-center">
+
+      {/* Spinner */}
+      <div className="relative w-12 h-12">
+        <div className="absolute inset-0 rounded-full
+          border-[3px] border-[#E8EEF8]" />
+
+        <div className="absolute inset-0 rounded-full
+          border-[3px] border-transparent
+          border-t-[#1B5DD5] border-r-[#1B5DD5]
+          animate-spin" />
       </div>
+
+      {/* Loading Text */}
+      <p className="mt-6 text-xs font-medium
+        tracking-[0.2em] text-[#002F67]">
+        LOADING
+      </p>
+
+      {/* Dots */}
+      <div className="flex items-center gap-1.5 mt-3">
+        {[0, 1, 2].map((dot) => (
+          <span
+            key={dot}
+            className="w-1.5 h-1.5 rounded-full
+              bg-[#1B5DD5] animate-bounce"
+            style={{
+              animationDelay: `${dot * 150}ms`,
+            }}
+          />
+        ))}
+      </div>
+
     </div>
   );
 };

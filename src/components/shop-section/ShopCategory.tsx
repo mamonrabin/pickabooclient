@@ -1,4 +1,4 @@
-// ShopCategory.jsx
+
 "use client";
 
 import { categoryList } from "@/src/api/categoryApi";
@@ -12,36 +12,50 @@ const ShopCategory: React.FC<ShopCategoryProps> = ({
   selectedCategory,
   setSelectedCategory,
 }) => {
+  const categories = [
+    { id: "all", category: "All" },
+    ...categoryList.slice(0, 6),
+  ];
+
   return (
-    <div className="Container lg:flex hidden items-center justify-between border-b py-4">
-      <div className="flex items-center flex-wrap gap-4">
-        {/* All option */}
-        <div
-          onClick={() => setSelectedCategory("all")}
-          className={`text-base font-medium uppercase cursor-pointer transition tracking-widest 
-            ${selectedCategory === "all" ? "text-[#AC0000]" : "hover:text-[#AC0000]"}`}
-        >
-          <p>All</p>
+    <div className="hidden border-b border-gray-100 bg-white lg:block">
+      <div className="Container">
+        <div className="flex items-center gap-8 overflow-x-auto scrollbar-hide">
+          {categories.map((category) => {
+            const isActive =
+              selectedCategory ===
+              (category.id === "all" ? "all" : category.category);
+
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() =>
+                  setSelectedCategory(
+                    category.id === "all" ? "all" : category.category
+                  )
+                }
+                className={`group relative shrink-0 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
+                  isActive
+                    ? "text-[#AC0000]"
+                    : "text-[#555] hover:text-[#AC0000]"
+                }`}
+              >
+                {category.category}
+
+                {/* Active Indicator */}
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-[#AC0000] transition-all duration-300 ${
+                    isActive
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
-
-        {/* Other categories */}
-        {categoryList.slice(0, 6).map((category) => (
-          <div
-            key={category.id}
-            onClick={() => setSelectedCategory(category.category)}
-            className={`text-base font-medium uppercase cursor-pointer transition tracking-widest 
-              ${selectedCategory === category.category ? "text-[#FF5722]" : "hover:text-[#FF5722]"}`}
-          >
-            <p>{category.category}</p>
-          </div>
-        ))} 
       </div>
-
-      {/* <div>
-        <p className="text-sm font-medium text-[#9D9D9D]">
-          125 <span>Items</span>
-        </p>
-      </div> */}
     </div>
   );
 };

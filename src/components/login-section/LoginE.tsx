@@ -9,7 +9,7 @@ import { signIn } from "next-auth/react";
 const LoginE = () => {
   const [show, setShow] = useState(false);
   return (
-    <div className="flex-col flex items-center justify-center mt-10 px-4">
+    <div className="flex-col flex items-center justify-center mt-10 px-4 pb-10">
       <div className="w-100 ">
         <h2 className="text-center text-2xl font-medium px-10">
           Welcome to Pickaboo! Please Login.

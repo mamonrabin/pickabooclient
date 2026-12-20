@@ -5,6 +5,7 @@ export type TSubCategory = {
 
 export type TCategory = {
   id: number;
+  category:string;
   title: string;
   subCategory: TSubCategory[];
 };

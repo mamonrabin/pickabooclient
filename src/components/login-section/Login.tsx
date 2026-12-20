@@ -8,7 +8,7 @@ import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   return (
-    <div className="flex-col flex items-center justify-center mt-10 px-4">
+    <div className="flex-col flex items-center justify-center mt-10 px-4 pb-12">
       <div className="w-100 ">
         <h2 className="text-center text-2xl font-medium px-10">
           Welcome to Pickaboo! Please login.
@@ -60,7 +60,7 @@ const Login = () => {
                   callbackUrl: "/",
                 })
               }
-              className="mt-2 w-full cursor-pointer flex items-center justify-center border hover:border-[#1B5DD5] hover:text-[#1B5DD5] duration-300 py-3 rounded gap-2"
+              className="mt-2 w-full  cursor-pointer flex items-center justify-center border hover:border-[#1B5DD5] hover:text-[#1B5DD5] duration-300 py-3 rounded gap-2"
             >
               <FcGoogle size={20} />
               Continue with Google

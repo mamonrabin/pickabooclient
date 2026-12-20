@@ -6,8 +6,8 @@ import { ShoppingCart, TextAlignJustify, UserRound } from "lucide-react";
 import SearchForm from "@/src/form/SearchForm";
 import ResponsiveNav from "./ResponsiveNav";
 import Link from "next/link";
-import { FaUser } from "react-icons/fa";
 import DropItems from "../login-section/DropItems";
+import Homepopcategory from "./Homepopcategory";
 
 const Navbar = ({ session }: { session: any }) => {
   console.log(session);
@@ -18,9 +18,8 @@ const Navbar = ({ session }: { session: any }) => {
           <div className="lg:hidden">
             <ResponsiveNav />
           </div>
-          <p className="lg:flex xl:-ml-4 hidden">
-            <TextAlignJustify size={28} />
-          </p>
+          
+          <Homepopcategory/>
           <Link href="/">
             <Image
               className="xl:w-30 lg:w-25 w-25"

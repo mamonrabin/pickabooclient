@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
-  title: "mini-ecommerce",
+  title: "pickaboo",
   description:
     "A mini e-commerce application built with Next.js, showcasing a collection of products with detailed information and an intuitive user interface.",
 };
